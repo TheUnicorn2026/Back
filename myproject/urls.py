@@ -1,6 +1,3 @@
-from django.db import models
-
-
 
 """
 URL configuration for myproject project.
@@ -18,18 +15,6 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-
-# from django.contrib import admin
-# from django.urls import path, include
-
-# urlpatterns = [
-#     path("admin/", admin.site.urls),
-#     path("customer/", include('customer.urls')),  # This includes your app's URL configuration
-
-# ]
-
-
-
 
 from django.contrib import admin
 from django.urls import path, include

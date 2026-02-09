@@ -72,6 +72,8 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5500",   # If using localhost
     "http://127.0.0.1:8000",   # If using localhost
     "http://localhost:8000",   # If using localhost
+    "http://127.0.0.1:4200",   # If using localhost
+    "http://localhost:4200",   # If using localhost
 ]
 
 CORS_ALLOW_ALL_ORIGINS = True

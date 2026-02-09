@@ -1,38 +1,27 @@
 """
-URL configuration for myproject project.
+URL configuration for Transaction app
 
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.0/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+Endpoints:
+- POST /transaction/          → Create single transaction (JSON) OR Upload CSV (FormData)
+- GET  /transactions/<id>/    → Get all transactions for a customer
+- PUT  /transaction/<id>/     → Update a specific transaction
+- DELETE /transaction/<id>/   → Delete a specific transaction
 """
 
 from django.urls import path
 from .views import TransactionAPI
-from . import views
 
 urlpatterns = [
-    # POST new transaction
-    path('transaction/', views.TransactionAPI.as_view(), name='transaction_create'),
+    # POST: Create transaction (JSON) OR Upload CSV (multipart/form-data)
+    # The same endpoint handles both based on content type
+    path('transaction/', TransactionAPI.as_view(), name='transaction_create'),
     
-    # GET transactions for a specific customer
-    path('transactions/<int:customer_id>/', views.TransactionAPI.as_view(), name='transaction_list'),
+    # GET: Retrieve transactions for a specific customer
+    path('transactions/<int:customer_id>/', TransactionAPI.as_view(), name='transaction_list'),
     
-    # CSV upload
-    #path('upload/', views.CSVUploadAPI.as_view(), name='csvupload_api'),
+    # PUT: Update a specific transaction by ID
+    path('transaction/<int:id>/', TransactionAPI.as_view(), name='transaction_update'),
+    
+    # DELETE: Delete a specific transaction by ID  
+    path('transaction/<int:id>/', TransactionAPI.as_view(), name='transaction_delete'),
 ]
-
-
-# wrong =>
-    # path('', views.get, name='CustomerAPI'),
-    # path("customer", views.get, name="customer"),
-    # path("", views.get, name="customer"),
-
